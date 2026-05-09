@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>口コミ投稿サポート</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .box {
+      max-width: 600px;
+      margin: auto;
+      background: #1c1c1c;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(255,215,0,0.2);
+    }
+    h1 {
+      color: #d4af37;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+    }
+    select, textarea, input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button, .linkbtn {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: #d4af37;
+      color: #111;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .note {
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>口コミ投稿サポート</h1>
+
+  <p>
+    本日はご来店いただき、誠にありがとうございます。<br>
+    よろしければ、口コミ投稿にご協力をお願いいたします。
+  </p>
+
+  <label>ご満足度</label>
+  <select id="satisfaction">
+    <option>大変満足</option>
+    <option>満足</option>
+    <option>また利用したい</option>
+  </select>
+
+  <label>印象に残った点</label>
+  <select id="point">
+    <option>接客が丁寧だった</option>
+    <option>雰囲気が良かった</option>
+    <option>安心して利用できた</option>
+    <option>また会いたいと思った</option>
+  </select>
+
+  <label>自由コメント</label>
+  <textarea id="free" rows="4" placeholder="例：とても楽しい時間でした"></textarea>
+
+  <button onclick="makeReview()">口コミ文を作成する</button>
+
+  <label>作成された口コミ文</label>
+  <textarea id="result" rows="7" readonly></textarea>
+
+  <button onclick="copyReview()">口コミ文をコピーする</button>
+
+  <a class="linkbtn" href="https://www.cityheaven.net/tokyo/A1311/A131101/president-club/kuchikomi/" target="_blank">
+    ヘブンの口コミ投稿ページへ進む
+  </a>
+
+  <p class="note">
+    ※コピーした口コミ文を、投稿ページに貼り付けてご利用ください。
+  </p>
+</div>
+
+<script>
+function makeReview() {
+  const satisfaction = document.getElementById("satisfaction").value;
+  const point = document.getElementById("point").value;
+  const free = document.getElementById("free").value;
+
+  const text =
+`今回はありがとうございました。
+全体的に${satisfaction}できる内容で、特に${point}ところが印象に残りました。
+${free}
+また機会があれば利用したいと思います。`;
+
+  document.getElementById("result").value = text;
+}
+
+function copyReview() {
+  const result = document.getElementById("result");
+  result.select();
+  document.execCommand("copy");
+  alert("口コミ文をコピーしました");
+}
+</script>
+
+</body>
+</html>
